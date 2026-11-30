@@ -59,19 +59,19 @@ renv::snapshot()
 ```
 
 ### rv package (A modern method)
-Alternatively, there is a newer package called rv, which seems to record the R version and package versions. It looks like something similar to `uv` for Python. (Never try it but it worths testing)
+Alternatively, there is a newer package called rv, which seems to record the R version and package versions. It looks like something similar to `uv` for Python.
 
 [https://a2-ai.github.io/rv-docs/](https://a2-ai.github.io/rv-docs/ "https://a2-ai.github.io/rv-docs/")
 
 `rv + rig` is a more modern R workflow to handle R packages and R versions.
 https://antoinelucasfra.github.io/posts/rv-modern-r-package-manager/
 
+**It works very well!**
+
 ### Styling
 Automatic reformatter (modern): `air`
 Manual reformatter: `styler`
 Lint check: [lintr](https://lintr.r-lib.org/)
-
-
 
 
 ## Data
@@ -89,6 +89,9 @@ class(data)
 
 # Show data frame structure
 str(data)
+
+# Show col names
+colnames(df)
 ```
 
 ### Data cleaning
