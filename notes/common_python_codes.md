@@ -61,6 +61,13 @@ full_path = os.path.join(folder_1, folder_2, file_name)
 
 ### Make dictionary
 ```python
+# Method 1:
+common = {
+	"color_a": "#8f8d88",
+	"color_b": "#2a78d6",
+}
+
+# Method 2:
 dict(zip(["color_a", "color_b", "color_c"], ["#8f8d88", "#2a78d6", "#eb6834"]))
 ```
 
@@ -913,7 +920,7 @@ for name in file_names:
 ```
 
 ## Functions
-
+### Standard functions
 ```python
 # Define default values in arguments
 def process_data(file_path: str, batch_size: int = 100):
@@ -927,7 +934,87 @@ def add_item(item, item_list: list | None = None):
     return item_list
 ```
 
-## Making a Map (GeoPandas)
+
+### lambda
+
+A `lambda` in Python is a small, anonymous (unnamed) function written in a single line. It is used for quick, throwaway functions—such as passing a custom sorting rule to `sorted()` or applying a short transformation in Pandas.
+
+#### Basic Syntax
+
+```python
+lambda arguments: expression
+```
+
+* Can accept **any number of arguments**.
+* Can only contain a **single expression**, whose result is automatically returned (no `return` keyword).
+
+#### `def` vs. `lambda`
+
+Both definitions below behave identically:
+
+```python
+# Standard function
+def add_ten(x):
+    return x + 10
+
+# Equivalent lambda
+add_ten = lambda x: x + 10
+```
+
+> **Tip:** Avoid assigning a `lambda` to a variable name in real code. If a function needs a name, use `def`.
+
+#### Common Use Cases
+
+##### 1. Custom Sorting (`sorted()` / `.sort()`)
+
+Pass a `lambda` to the `key` parameter to specify what to sort by:
+
+```python
+# Sort a list of tuples by the second element (yield)
+results = [("StrainA", 88.5), ("StrainB", 95.1), ("StrainC", 72.0)]
+sorted(results, key=lambda item: item[1])
+# Output: [('StrainC', 72.0), ('StrainA', 88.5), ('StrainB', 95.1)]
+```
+
+##### 2. Pandas Transformations (`.apply()`, `.rename()`, `.assign()`)
+
+```python
+# Strip whitespace from all column names
+df = df.rename(columns=lambda col: col.strip())
+
+# Classify rows based on a threshold
+df["status"] = df["yield"].apply(lambda x: "high" if x >= 90 else "low")
+```
+
+##### 3. Multiple Arguments
+
+Separate multiple inputs with commas:
+
+```python
+# Combine two columns row-by-row in Pandas
+df["label"] = df.apply(lambda row: f"{row['strain_id']}_{row['pH']}", axis=1)
+```
+
+#### When *Not* to Use `lambda`
+
+* **Multi-step logic:** A `lambda` cannot contain loops, variable assignments, or multi-branch `if`/`elif`/`else` blocks (only inline `a if cond else b`).
+* **Reusable logic:** If you use the same operation more than once, write a `def` function for clarity and easier debugging.
+* **Vectorized Pandas math:** Prefer vectorized operations (`df["yield"] * 2`) over `df["yield"].apply(lambda x: x * 2)`—vectorization is significantly faster.
+
+## Plots
+### matplotlib
+https://matplotlib.org/
+
+### seaborn
+#### Classic
+https://seaborn.pydata.org/index.html
+
+#### seaborn.objects
+`seaborn.objects` is a newer, declarative interface introduced in Seaborn 0.12 that follows the **Grammar of Graphics** (similar to R's `ggplot2` or Python's `plotnine`). Instead of calling a dedicated function for each chart type, you compose a plot by chaining independent building blocks: data, visual marks, statistical transformations, and layout rules.
+
+Drawback: Still evolving; lacks some specialized high-level plots (like heatmaps or dendrograms).
+
+### Making a Map (GeoPandas)
 
 ```python
 import pandas as pd

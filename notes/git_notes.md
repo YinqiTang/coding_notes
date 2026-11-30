@@ -11,6 +11,21 @@ git commit -m "blabla"
 git push
 ```
 
+## Good Practice
+```bash
+git checkout main
+git pull
+git checkout -b new_branch_name main
+# Do your work
+git status
+git add .
+git commit -m "blabla"
+git push
+# Continue working
+# When done, open a pull request to merge your branch into the main branch
+```
+
+
 ## Switching Branches
 
 ```bash

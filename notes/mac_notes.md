@@ -63,5 +63,10 @@ ipconfig getifaddr en0
 curl ifconfig.me
 ```
 
-## Full Screen
-Shortcut: **Control + Command + F**
+## Full Screen and Swift Apps
+
+Full screen: **Control + Command + F**
+
+See everything at once: **Control + ↑** (Mission Control) shows all open windows and full-screen apps.
+
+Swipe between full-screen apps and desktops: **Control + ← / →** 
