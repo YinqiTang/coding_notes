@@ -19,3 +19,11 @@ See the description above
 2. Type `commit and sync`, then press Enter. It will automatically do `git pull`, `git add .` `git commit` and `git push` for all the changes.
 
 In the bottom-right corner, you can change branches.
+
+
+# Setting
+
+##### Detect all file extensions
+1. Open that vault in Obsidian.
+2. Go to **Settings → Files and links**.
+3. Turn on **Detect all file extensions**.

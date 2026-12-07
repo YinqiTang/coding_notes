@@ -92,6 +92,9 @@ str(data)
 
 # Show col names
 colnames(df)
+
+# Show row number
+nrow(df)
 ```
 
 ### Data cleaning

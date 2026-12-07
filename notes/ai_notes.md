@@ -85,6 +85,14 @@ Typical flow when using the AI in the terminal:
    > Please lint wiki
 
 
+## Generate Synthetic Data for AI
+
+1. Manually generate synthetic dataset
+2. Python packages
+- `Faker`: https://pypi.org/project/Faker/
+- `sdv`: https://github.com/sdv-dev/sdv
+
+
 # Local AI
 
 ## Learning Materials
