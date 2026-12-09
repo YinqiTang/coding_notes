@@ -87,10 +87,16 @@ Typical flow when using the AI in the terminal:
 
 ## Generate Synthetic Data for AI
 
+### Methods
 1. Manually generate synthetic dataset
 2. Python packages
 - `Faker`: https://pypi.org/project/Faker/
 - `sdv`: https://github.com/sdv-dev/sdv
+
+### Materials
+Application of `sdv` and upload synthetic data to Claude Code:
+https://github.com/thu-vu92/claude-code-data-analysis/tree/main
+
 
 
 # Local AI
